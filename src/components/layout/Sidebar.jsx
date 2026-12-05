@@ -3,7 +3,8 @@ import {
   LayoutDashboard, Users, Building2, ClipboardList, FileText, Wrench, Siren,
   Building, Palette, BellRing, BarChart3, ShieldCheck, UserCog, LifeBuoy,
   ScrollText, Settings, X, Briefcase, CalendarCheck, Layers, Percent, Star, Image,
-  CalendarDays, Banknote, Hotel, BedDouble, Recycle, Truck,
+  CalendarDays, Banknote, Hotel, BedDouble, Recycle, Truck, Tags, GraduationCap,
+  CalendarClock,
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { cx } from '../../lib/utils';
@@ -55,10 +56,18 @@ const NAV = [
     ],
   },
   {
+    section: 'Admissions',
+    items: [
+      { to: '/admissions/categories', label: 'Categories', icon: GraduationCap, perm: 'hr.view' },
+      { to: '/admissions/institute-types', label: 'Institute Types', icon: Building2, perm: 'hr.view' },
+    ],
+  },
+  {
     section: 'Scrap & Waste',
     items: [
       { to: '/scrap', label: 'Pickup Requests', icon: Recycle, perm: 'scrap.view' },
       { to: '/scrap/buyers', label: 'Scrap Buyers', icon: Truck, perm: 'scrap.view' },
+      { to: '/scrap/slots', label: 'Pickup Slots', icon: CalendarClock, perm: 'scrap.view' },
     ],
   },
   {
@@ -69,6 +78,7 @@ const NAV = [
       { to: '/hr/leaves', label: 'Leaves', icon: ClipboardList, perm: 'hr.view' },
       { to: '/services', label: 'Services & Content', icon: Palette, perm: 'services.view' },
       { to: '/offers', label: 'Offers & Coupons', icon: Percent, perm: 'offers.view' },
+      { to: '/offers/masters', label: 'Offer Masters', icon: Tags, perm: 'offers.view' },
       { to: '/banners', label: 'Banners', icon: Image, perm: 'banners.view' },
       { to: '/events', label: 'Events', icon: CalendarDays, perm: 'events.view' },
       { to: '/notifications', label: 'Notifications', icon: BellRing, perm: 'notifications.manage' },

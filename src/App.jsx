@@ -25,8 +25,11 @@ import HotelReservations from './pages/hotels/HotelReservations';
 import HotelReviews from './pages/hotels/HotelReviews';
 import ScrapRequests from './pages/scrap/ScrapRequests';
 import ScrapBuyers from './pages/scrap/ScrapBuyers';
+import ScrapSlots from './pages/scrap/ScrapSlots';
 import Services from './pages/services/Services';
 import Offers from './pages/offers/Offers';
+import OfferMasters from './pages/offers/OfferMasters';
+import AdmissionMasters from './pages/admissions/AdmissionMasters';
 import Banners from './pages/banners/Banners';
 import Events from './pages/events/Events';
 import Payouts from './pages/payouts/Payouts';
@@ -93,10 +96,14 @@ export default function App() {
 
           <Route path="scrap" element={<Guard perm="scrap.view"><ScrapRequests /></Guard>} />
           <Route path="scrap/buyers" element={<Guard perm="scrap.view"><ScrapBuyers /></Guard>} />
+          <Route path="scrap/slots" element={<Guard perm="scrap.view"><ScrapSlots /></Guard>} />
 
+          <Route path="admissions/categories" element={<Guard perm="hr.view"><AdmissionMasters mode="categories" /></Guard>} />
+          <Route path="admissions/institute-types" element={<Guard perm="hr.view"><AdmissionMasters mode="types" /></Guard>} />
 
           <Route path="services" element={<Guard perm="services.view"><Services /></Guard>} />
           <Route path="offers" element={<Guard perm="offers.view"><Offers /></Guard>} />
+          <Route path="offers/masters" element={<Guard perm="offers.view"><OfferMasters /></Guard>} />
           <Route path="banners" element={<Guard perm="banners.view"><Banners /></Guard>} />
           <Route path="events" element={<Guard perm="events.view"><Events /></Guard>} />
           <Route path="reviews" element={<Guard perm="reviews.view"><Reviews /></Guard>} />

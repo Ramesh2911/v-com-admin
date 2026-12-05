@@ -87,6 +87,16 @@ export const offersApi = {
   createCoupon: (data) => api.post('/admin/coupons', data),
   updateCoupon: (id, data) => api.put(`/admin/coupons/${id}`, data),
   deleteCoupon: (id) => api.delete(`/admin/coupons/${id}`),
+  // Offer category masters (customer filter pills — slug id, image multipart)
+  categories: (params) => api.get('/admin/offers/categories', { params }),
+  createCategory: (data) => api.post('/admin/offers/categories', data),
+  updateCategory: (id, data) => api.put(`/admin/offers/categories/${id}`, data),
+  deleteCategory: (id) => api.delete(`/admin/offers/categories/${id}`),
+  // Offer item departments (customer item filter)
+  departments: () => api.get('/admin/offers/departments'),
+  createDepartment: (data) => api.post('/admin/offers/departments', data),
+  updateDepartment: (id, data) => api.put(`/admin/offers/departments/${id}`, data),
+  deleteDepartment: (id) => api.delete(`/admin/offers/departments/${id}`),
 };
 
 export const bannersApi = {
@@ -227,4 +237,20 @@ export const scrapApi = {
   createBuyer: (data) => api.post('/admin/scrap/buyers', data),
   updateBuyer: (id, data) => api.put(`/admin/scrap/buyers/${id}`, data),
   deleteBuyer: (id) => api.delete(`/admin/scrap/buyers/${id}`),
+  // Pickup slot masters (WEIGHT / PICKUP_TYPE / TIME_SLOT)
+  pickupSlots: (type) => api.get('/admin/scrap/pickup-slots', { params: type ? { type } : {} }),
+  createPickupSlot: (data) => api.post('/admin/scrap/pickup-slots', data),
+  updatePickupSlot: (id, data) => api.patch(`/admin/scrap/pickup-slots/${id}`, data),
+  deletePickupSlot: (id) => api.delete(`/admin/scrap/pickup-slots/${id}`),
+};
+
+export const admissionsApi = {
+  categories: () => api.get('/admin/admissions/categories'),
+  createCategory: (data) => api.post('/admin/admissions/categories', data),
+  updateCategory: (id, data) => api.patch(`/admin/admissions/categories/${id}`, data),
+  deleteCategory: (id) => api.delete(`/admin/admissions/categories/${id}`),
+  instituteTypes: () => api.get('/admin/admissions/institute-types'),
+  createInstituteType: (data) => api.post('/admin/admissions/institute-types', data),
+  updateInstituteType: (id, data) => api.patch(`/admin/admissions/institute-types/${id}`, data),
+  deleteInstituteType: (id) => api.delete(`/admin/admissions/institute-types/${id}`),
 };

@@ -4,7 +4,7 @@ import {
   Building, Palette, BellRing, BarChart3, ShieldCheck, UserCog, LifeBuoy,
   ScrollText, Settings, X, Briefcase, CalendarCheck, Layers, Percent, Star, Image,
   CalendarDays, Banknote, Hotel, BedDouble, Recycle, Truck, Tags, GraduationCap,
-  CalendarClock,
+  CalendarClock, IndianRupee, Trash2, PhoneCall,
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { cx } from '../../lib/utils';
@@ -34,6 +34,7 @@ const NAV = [
       { to: '/jobs', label: 'Jobs & Orders', icon: Wrench, perm: 'jobs.view' },
       { to: '/reviews', label: 'Service Reviews', icon: Star, perm: 'reviews.view' },
       { to: '/sos', label: 'SOS Emergency', icon: Siren, perm: 'sos.view', accent: true },
+      { to: '/sos/contacts', label: 'SOS Contacts', icon: PhoneCall, perm: 'sos.manage' },
     ],
   },
   {
@@ -68,6 +69,9 @@ const NAV = [
       { to: '/scrap', label: 'Pickup Requests', icon: Recycle, perm: 'scrap.view' },
       { to: '/scrap/buyers', label: 'Scrap Buyers', icon: Truck, perm: 'scrap.view' },
       { to: '/scrap/slots', label: 'Pickup Slots', icon: CalendarClock, perm: 'scrap.view' },
+      { to: '/scrap/prices', label: 'Scrap Price Card', icon: IndianRupee, perm: 'scrap.view' },
+      { to: '/waste', label: 'Waste Requests', icon: Trash2, perm: 'waste.view' },
+      { to: '/waste/prices', label: 'Waste Prices', icon: Tags, perm: 'waste.view' },
     ],
   },
   {

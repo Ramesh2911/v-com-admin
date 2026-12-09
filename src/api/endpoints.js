@@ -65,6 +65,11 @@ export const sosApi = {
   stats: () => api.get('/admin/sos/stats'),
   get: (id) => api.get(`/admin/sos/${id}`),
   setStatus: (id, data) => api.post(`/admin/sos/${id}/status`, data),
+  // Department toll-free contacts
+  deptContacts: () => api.get('/admin/sos/department-contacts'),
+  createDeptContact: (data) => api.post('/admin/sos/department-contacts', data),
+  updateDeptContact: (id, data) => api.put(`/admin/sos/department-contacts/${id}`, data),
+  deleteDeptContact: (id) => api.delete(`/admin/sos/department-contacts/${id}`),
 };
 
 export const servicesApi = {
@@ -242,6 +247,25 @@ export const scrapApi = {
   createPickupSlot: (data) => api.post('/admin/scrap/pickup-slots', data),
   updatePickupSlot: (id, data) => api.patch(`/admin/scrap/pickup-slots/${id}`, data),
   deletePickupSlot: (id) => api.delete(`/admin/scrap/pickup-slots/${id}`),
+  // Daily price card (per category, per kg)
+  prices: (params) => api.get('/admin/scrap/prices', { params }),
+  createPrice: (data) => api.post('/admin/scrap/prices', data),
+  updatePrice: (id, data) => api.patch(`/admin/scrap/prices/${id}`, data),
+  deletePrice: (id) => api.delete(`/admin/scrap/prices/${id}`),
+};
+
+export const wasteApi = {
+  requests: (params) => api.get('/admin/waste/requests', { params }),
+  request: (id) => api.get(`/admin/waste/requests/${id}`),
+  assign: (id, vendorId) => api.patch(`/admin/waste/requests/${id}/assign`, { vendor_id: vendorId }),
+  setStatus: (id, data) => api.patch(`/admin/waste/requests/${id}/status`, data),
+  confirmAdvance: (id, status) => api.patch(`/admin/waste/advances/${id}`, { status }),
+  comment: (id, body) => api.post(`/admin/waste/requests/${id}/comments`, { body }),
+  // Price card master
+  prices: (params) => api.get('/admin/waste/prices', { params }),
+  createPrice: (data) => api.post('/admin/waste/prices', data),
+  updatePrice: (id, data) => api.patch(`/admin/waste/prices/${id}`, data),
+  deletePrice: (id) => api.delete(`/admin/waste/prices/${id}`),
 };
 
 export const admissionsApi = {

@@ -26,6 +26,10 @@ import HotelReviews from './pages/hotels/HotelReviews';
 import ScrapRequests from './pages/scrap/ScrapRequests';
 import ScrapBuyers from './pages/scrap/ScrapBuyers';
 import ScrapSlots from './pages/scrap/ScrapSlots';
+import ScrapPrices from './pages/scrap/ScrapPrices';
+import WasteRequests from './pages/waste/WasteRequests';
+import WastePrices from './pages/waste/WastePrices';
+import SosContacts from './pages/sos/SosContacts';
 import Services from './pages/services/Services';
 import Offers from './pages/offers/Offers';
 import OfferMasters from './pages/offers/OfferMasters';
@@ -97,6 +101,10 @@ export default function App() {
           <Route path="scrap" element={<Guard perm="scrap.view"><ScrapRequests /></Guard>} />
           <Route path="scrap/buyers" element={<Guard perm="scrap.view"><ScrapBuyers /></Guard>} />
           <Route path="scrap/slots" element={<Guard perm="scrap.view"><ScrapSlots /></Guard>} />
+          <Route path="scrap/prices" element={<Guard perm="scrap.view"><ScrapPrices /></Guard>} />
+          <Route path="waste" element={<Guard perm="waste.view"><WasteRequests /></Guard>} />
+          <Route path="waste/prices" element={<Guard perm="waste.view"><WastePrices /></Guard>} />
+          <Route path="sos/contacts" element={<Guard perm="sos.manage"><SosContacts /></Guard>} />
 
           <Route path="admissions/categories" element={<Guard perm="hr.view"><AdmissionMasters mode="categories" /></Guard>} />
           <Route path="admissions/institute-types" element={<Guard perm="hr.view"><AdmissionMasters mode="types" /></Guard>} />

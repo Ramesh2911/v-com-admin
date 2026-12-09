@@ -406,6 +406,26 @@ export default function SosTickets() {
               <p className="text-sm text-rose-900 whitespace-pre-wrap">{detail.description}</p>
             </div>
 
+            <div className="rounded-2xl bg-slate-50 ring-1 ring-slate-200 p-4 space-y-1.5">
+              <p className="text-xs font-bold text-slate-500 uppercase tracking-wider flex items-center gap-1.5">
+                <User className="w-3.5 h-3.5" /> Requester
+              </p>
+              <p className="text-sm text-slate-700 flex items-center gap-2">
+                <Phone className="w-3.5 h-3.5 text-slate-400" /> {detail.requester_phone || '—'}
+              </p>
+              {detail.alt_contact_phone && (
+                <p className="text-sm text-slate-700 flex items-center gap-2">
+                  <Phone className="w-3.5 h-3.5 text-slate-400" /> Alt: {detail.alt_contact_phone}
+                </p>
+              )}
+              {Number(detail.is_for_other) === 1 && (
+                <p className="text-sm text-slate-700">
+                  Requesting For: <b>{detail.other_person_name || '—'}</b>
+                  {detail.relationship ? <span className="text-slate-500"> ({detail.relationship})</span> : null}
+                </p>
+              )}
+            </div>
+
             {detail.address && (
               <p className="text-sm text-slate-600 flex items-center gap-2">
                 <MapPin className="w-4 h-4 text-slate-400" />{detail.address}

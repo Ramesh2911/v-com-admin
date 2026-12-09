@@ -43,6 +43,7 @@ export default function Support() {
   const [page, setPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
   const [status, setStatus] = useState('');
+  const [category, setCategory] = useState('');
   const [search, setSearch] = useState('');
   const [loading, setLoading] = useState(true);
   const [detail, setDetail] = useState(null);
@@ -52,12 +53,12 @@ export default function Support() {
   const load = useCallback(async () => {
     setLoading(true);
     try {
-      const res = await supportApi.list({ page, limit: 15, status: status || undefined, search });
+      const res = await supportApi.list({ page, limit: 15, status: status || undefined, category: category || undefined, search });
       setItems(res.data.data.items);
       setTotal(res.data.data.pagination.total);
       setTotalPages(res.data.data.pagination.totalPages);
     } catch (e) { toast.error(getError(e)); } finally { setLoading(false); }
-  }, [page, status, search]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [page, status, category, search]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => { const t = setTimeout(load, 250); return () => clearTimeout(t); }, [load]);
 
@@ -129,11 +130,29 @@ export default function Support() {
       {/* ============ Toolbar ============ */}
       <Card className="mb-5 animate-fade-up" style={{ animationDelay: '120ms' }}>
         <CardBody>
-          <SearchInput
-            value={search}
-            onChange={(v) => { setSearch(v); setPage(1); }}
-            placeholder="Search ticket no, subject or name…"
-          />
+          <div className="flex flex-wrap items-center gap-3">
+            <SearchInput
+              value={search}
+              onChange={(v) => { setSearch(v); setPage(1); }}
+              placeholder="Search ticket no, subject or name…"
+              className="flex-1 min-w-48"
+            />
+            <div className="relative">
+              <Tag className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <select
+                value={category}
+                onChange={(e) => { setCategory(e.target.value); setPage(1); }}
+                className="h-11 pl-9 pr-8 rounded-xl border border-slate-200 bg-white text-sm font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-rose-500 appearance-none cursor-pointer"
+              >
+                <option value="">All categories</option>
+                <option value="general">General</option>
+                <option value="online_fraud">Online Fraud</option>
+                <option value="billing">Billing</option>
+                <option value="technical">Technical</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+          </div>
         </CardBody>
       </Card>
 
@@ -146,8 +165,8 @@ export default function Support() {
             icon={SearchX}
             title="No support tickets"
             message="All quiet — no tickets match this filter."
-            action={(search || status) && (
-              <Button variant="secondary" icon={RotateCcw} onClick={() => { setSearch(''); setStatus(''); setPage(1); }}>Clear filters</Button>
+            action={(search || status || category) && (
+              <Button variant="secondary" icon={RotateCcw} onClick={() => { setSearch(''); setStatus(''); setCategory(''); setPage(1); }}>Clear filters</Button>
             )}
           />
         </Card>

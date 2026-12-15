@@ -278,3 +278,14 @@ export const admissionsApi = {
   updateInstituteType: (id, data) => api.patch(`/admin/admissions/institute-types/${id}`, data),
   deleteInstituteType: (id) => api.delete(`/admin/admissions/institute-types/${id}`),
 };
+
+export const doctorsApi = {
+  list: (params) => api.get('/admin/doctors', { params }),
+  get: (id) => api.get(`/admin/doctors/${id}`),
+  create: (data) => api.post('/admin/doctors', data),
+  update: (id, data) => api.put(`/admin/doctors/${id}`, data),
+  setStatus: (id, is_online) => api.patch(`/admin/doctors/${id}/status`, { is_online }),
+  setAvailability: (id, data) => api.patch(`/admin/doctors/${id}/availability`, data),
+  remove: (id) => api.delete(`/admin/doctors/${id}`),
+  payments: (params) => api.get('/admin/doctors/payments', { params }),
+};

@@ -30,6 +30,7 @@ import ScrapPrices from './pages/scrap/ScrapPrices';
 import WasteRequests from './pages/waste/WasteRequests';
 import WastePrices from './pages/waste/WastePrices';
 import SosContacts from './pages/sos/SosContacts';
+import Doctors from './pages/doctors/Doctors';
 import Services from './pages/services/Services';
 import Offers from './pages/offers/Offers';
 import OfferMasters from './pages/offers/OfferMasters';
@@ -105,6 +106,7 @@ export default function App() {
           <Route path="waste" element={<Guard perm="waste.view"><WasteRequests /></Guard>} />
           <Route path="waste/prices" element={<Guard perm="waste.view"><WastePrices /></Guard>} />
           <Route path="sos/contacts" element={<Guard perm="sos.manage"><SosContacts /></Guard>} />
+          <Route path="doctors" element={<Guard perm="doctors.view"><Doctors /></Guard>} />
 
           <Route path="admissions/categories" element={<Guard perm="hr.view"><AdmissionMasters mode="categories" /></Guard>} />
           <Route path="admissions/institute-types" element={<Guard perm="hr.view"><AdmissionMasters mode="types" /></Guard>} />

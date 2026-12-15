@@ -4,7 +4,7 @@ import {
   Building, Palette, BellRing, BarChart3, ShieldCheck, UserCog, LifeBuoy,
   ScrollText, Settings, X, Briefcase, CalendarCheck, Layers, Percent, Star, Image,
   CalendarDays, Banknote, Hotel, BedDouble, Recycle, Truck, Tags, GraduationCap,
-  CalendarClock, IndianRupee, Trash2, PhoneCall,
+  CalendarClock, IndianRupee, Trash2, PhoneCall, Stethoscope,
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { cx } from '../../lib/utils';
@@ -35,6 +35,7 @@ const NAV = [
       { to: '/reviews', label: 'Service Reviews', icon: Star, perm: 'reviews.view' },
       { to: '/sos', label: 'SOS Emergency', icon: Siren, perm: 'sos.view', accent: true },
       { to: '/sos/contacts', label: 'SOS Contacts', icon: PhoneCall, perm: 'sos.manage' },
+      { to: '/doctors', label: 'Consult Doctors', icon: Stethoscope, perm: 'doctors.view' },
     ],
   },
   {

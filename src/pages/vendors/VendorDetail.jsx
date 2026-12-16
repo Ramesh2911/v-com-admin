@@ -3,6 +3,7 @@ import { useNavigate, useParams } from 'react-router-dom';
 import {
   ArrowLeft, CheckCircle2, XCircle, PauseCircle, MapPin, Phone, Mail,
   Briefcase, Star, Wrench, CalendarDays, Building2, HardHat, ShieldCheck, Image as ImageIcon,
+  Ban, AlertTriangle,
 } from 'lucide-react';
 import { vendorsApi } from '../../api/endpoints';
 import { getError } from '../../api/client';
@@ -19,6 +20,7 @@ const STATUS_DOT = {
   approved: 'bg-emerald-400',
   suspended: 'bg-slate-300',
   rejected: 'bg-rose-400',
+  blacklisted: 'bg-rose-600',
 };
 
 export default function VendorDetail() {
@@ -36,6 +38,7 @@ export default function VendorDetail() {
   const [rejectReason, setRejectReason] = useState('');
   const [statusOpen, setStatusOpen] = useState(false);
   const [newStatus, setNewStatus] = useState('approved');
+  const [blacklistFor, setBlacklistFor] = useState(null); // 'blacklist' | 'unblacklist' | 'default'
 
   const load = () => {
     setLoading(true);
@@ -89,6 +92,28 @@ export default function VendorDetail() {
     }
   };
 
+  const runBlacklistAction = async () => {
+    try {
+      if (blacklistFor === 'blacklist') {
+        await vendorsApi.blacklist(id);
+        toast.success('Vendor blacklisted — login and service access disabled');
+      } else if (blacklistFor === 'unblacklist') {
+        await vendorsApi.unblacklist(id);
+        toast.success('Vendor unblacklisted — access restored');
+      } else if (blacklistFor === 'default') {
+        const res = await vendorsApi.markDefault(id);
+        const d = res.data.data;
+        toast.success(d?.suspended
+          ? 'Default recorded — vendor suspended for 3 months'
+          : `Default recorded (${d?.consecutive_defaults ?? '?'} consecutive)`);
+      }
+      setBlacklistFor(null);
+      load();
+    } catch (err) {
+      toast.error(getError(err));
+    }
+  };
+
   if (loading) return <PageLoader />;
   if (!vendor) return <EmptyState title="Vendor not found" />;
 
@@ -128,6 +153,17 @@ export default function VendorDetail() {
               <Button variant="success" icon={CheckCircle2} onClick={() => setConfirm('approve')}>Approve</Button>
               <Button variant="danger" icon={XCircle} onClick={() => setRejectOpen(true)}>Reject</Button>
             </>
+          )}
+          {canManage && vendor.status === 'blacklisted' && (
+            <Button variant="success" icon={ShieldCheck} onClick={() => setBlacklistFor('unblacklist')}>Unblacklist</Button>
+          )}
+          {canManage && vendor.status !== 'blacklisted' && (
+            <Button variant="danger" icon={Ban} onClick={() => setBlacklistFor('blacklist')}>Blacklist</Button>
+          )}
+          {canManage && (
+            <Button variant="secondary" icon={AlertTriangle} onClick={() => setBlacklistFor('default')} title="Mark a service default (3 consecutive → 3-month suspension)">
+              Mark default
+            </Button>
           )}
           {vendor.status !== 'pending' && canManage && (
             <Button variant="secondary" icon={PauseCircle} onClick={() => setStatusOpen(true)}>Change status</Button>
@@ -229,6 +265,12 @@ export default function VendorDetail() {
               <InfoRow label="Address" value={vendor.address} />
               <InfoRow label="Joined" value={fmtDate(vendor.created_at)} />
               {vendor.approved_at && <InfoRow label="Approved" value={fmtDate(vendor.approved_at)} />}
+              <InfoRow label="Consecutive defaults" value={vendor.consecutive_defaults ?? 0} />
+              <InfoRow
+                label="Suspended until"
+                value={vendor.suspended_until ? fmtDate(vendor.suspended_until, 'DD MMM YY HH:mm') : '—'}
+              />
+              <InfoRow label="Times suspended" value={vendor.suspension_count ?? 0} />
             </div>
 
             <div className="h-px bg-gradient-to-r from-transparent via-slate-200 to-transparent my-4" />
@@ -390,6 +432,34 @@ export default function VendorDetail() {
         message={`${vendor.business_name} will be able to receive assignments and submit quotations.`}
         confirmText="Approve"
         tone="success"
+      />
+
+      <ConfirmDialog
+        open={blacklistFor === 'blacklist'}
+        onClose={() => setBlacklistFor(null)}
+        onConfirm={runBlacklistAction}
+        title="Blacklist vendor?"
+        message={`${vendor.business_name} will be blocked from logging in and from all service access. The owner receives the restriction notice.`}
+        confirmText="Blacklist"
+        tone="danger"
+      />
+      <ConfirmDialog
+        open={blacklistFor === 'unblacklist'}
+        onClose={() => setBlacklistFor(null)}
+        onConfirm={runBlacklistAction}
+        title="Unblacklist vendor?"
+        message={`${vendor.business_name} will be able to log in and receive service requests again.`}
+        confirmText="Unblacklist"
+        tone="success"
+      />
+      <ConfirmDialog
+        open={blacklistFor === 'default'}
+        onClose={() => setBlacklistFor(null)}
+        onConfirm={runBlacklistAction}
+        title="Mark service default?"
+        message="Counts one service lapse. At 3 consecutive defaults the vendor is auto-suspended for 3 months and notified."
+        confirmText="Mark default"
+        tone="danger"
       />
 
       <Modal open={rejectOpen} onClose={() => setRejectOpen(false)} title="Reject vendor" size="sm"

@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
   Building2, RotateCcw, SearchX, MapPin, Star, CheckCircle2, CalendarDays,
-  List, LayoutGrid, XCircle,
+  List, LayoutGrid, XCircle, Ban, ShieldCheck,
 } from 'lucide-react';
 import { vendorsApi } from '../../api/endpoints';
 import { getError } from '../../api/client';
@@ -20,6 +20,7 @@ const STATUS_TABS = [
   { value: 'approved', label: 'Approved', dot: 'bg-emerald-500' },
   { value: 'suspended', label: 'Suspended', dot: 'bg-slate-400' },
   { value: 'rejected', label: 'Rejected', dot: 'bg-rose-500' },
+  { value: 'blacklisted', label: 'Blacklisted', dot: 'bg-rose-700' },
 ];
 
 export default function Vendors() {
@@ -27,6 +28,7 @@ export default function Vendors() {
   const toast = useToast();
   const { can } = useAuth();
   const canApprove = can('vendors.approve');
+  const canManage = can('vendors.manage');
   const [items, setItems] = useState([]);
   const [total, setTotal] = useState(0);
   const [page, setPage] = useState(1);
@@ -39,6 +41,32 @@ export default function Vendors() {
   const [approveFor, setApproveFor] = useState(null);
   const [rejectFor, setRejectFor] = useState(null);
   const [rejectReason, setRejectReason] = useState('');
+  const [restrictFor, setRestrictFor] = useState(null); // { id, name, action: 'blacklist' | 'unblacklist' }
+
+  const refreshStats = () => {
+    vendorsApi.stats().then((res) => {
+      const map = {};
+      res.data.data.forEach((r) => (map[r.status] = Number(r.count)));
+      setCounts(map);
+    }).catch(() => {});
+  };
+
+  const runRestrict = async () => {
+    try {
+      if (restrictFor.action === 'blacklist') {
+        await vendorsApi.blacklist(restrictFor.id);
+        toast.success('Vendor blacklisted — login and service access disabled');
+      } else {
+        await vendorsApi.unblacklist(restrictFor.id);
+        toast.success('Vendor unblacklisted — access restored');
+      }
+      setRestrictFor(null);
+      load();
+      refreshStats();
+    } catch (err) {
+      toast.error(getError(err));
+    }
+  };
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -286,6 +314,28 @@ export default function Vendors() {
                           </Button>
                         </>
                       )}
+                      {canManage && v.status !== 'pending' && v.status !== 'blacklisted' && (
+                        <Button
+                          size="icon"
+                          variant="ghost"
+                          title="Blacklist"
+                          className="text-rose-600 hover:bg-rose-50"
+                          onClick={() => setRestrictFor({ id: v.id, name: v.business_name, action: 'blacklist' })}
+                        >
+                          <Ban className="w-4 h-4" />
+                        </Button>
+                      )}
+                      {canManage && v.status === 'blacklisted' && (
+                        <Button
+                          size="icon"
+                          variant="ghost"
+                          title="Unblacklist"
+                          className="text-emerald-600 hover:bg-emerald-50"
+                          onClick={() => setRestrictFor({ id: v.id, name: v.business_name, action: 'unblacklist' })}
+                        >
+                          <ShieldCheck className="w-4 h-4" />
+                        </Button>
+                      )}
                       <Button size="sm" variant="secondary" onClick={() => navigate(`/vendors/${v.id}`)}>
                         Manage
                       </Button>
@@ -369,6 +419,18 @@ export default function Vendors() {
         message={`${approveFor?.name} will be able to receive assignments and submit quotations.`}
         confirmText="Approve"
         tone="success"
+      />
+
+      <ConfirmDialog
+        open={!!restrictFor}
+        onClose={() => setRestrictFor(null)}
+        onConfirm={runRestrict}
+        title={restrictFor?.action === 'unblacklist' ? 'Unblacklist vendor?' : 'Blacklist vendor?'}
+        message={restrictFor?.action === 'unblacklist'
+          ? `${restrictFor?.name} will be able to log in and receive service requests again.`
+          : `${restrictFor?.name} will be blocked from logging in and from all service access. The owner receives the restriction notice.`}
+        confirmText={restrictFor?.action === 'unblacklist' ? 'Unblacklist' : 'Blacklist'}
+        tone={restrictFor?.action === 'unblacklist' ? 'success' : 'danger'}
       />
 
       <Modal

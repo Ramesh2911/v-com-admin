@@ -49,6 +49,7 @@ export const statusTone = {
   pending: 'amber',
   rejected: 'rose',
   suspended: 'orange',
+  blacklisted: 'rose',
   // sos
   open: 'rose',
   acknowledged: 'amber',

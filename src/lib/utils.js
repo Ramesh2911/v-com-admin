@@ -58,6 +58,8 @@ export const statusTone = {
   clarification_requested: 'amber',
   accepted: 'emerald',
   withdrawn: 'slate',
+  pending_admin: 'orange',
+  pending_customer: 'cyan',
   // job stages
   awaiting_approval: 'amber',
   // general

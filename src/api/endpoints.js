@@ -50,6 +50,8 @@ export const quotationsApi = {
   get: (id) => api.get(`/admin/quotations/${id}`),
   review: (id, data) => api.post(`/admin/quotations/${id}/review`, data),
   create: (data) => api.post('/admin/quotations', data),
+  // site-visit estimate: apply markup % and send to customer (pending_admin → pending_customer)
+  markup: (id, data) => api.post(`/admin/quotations/${id}/markup`, data),
 };
 
 export const jobsApi = {
